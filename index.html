@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AK Mobile Store | Repair Tracking & Accessories</title>
+<meta name="description" content="AK Mobile Store - repair status tracking, mobile accessories and phone repair in Kachugaon Bazaar, Assam.">
+<style>
+:root{
+  --navy:#071d49; --blue:#087ea4; --cyan:#13b7d6; --green:#16a673;
+  --bg:#f4f7fb; --text:#172033; --muted:#687386; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;box-shadow:0 3px 15px #0002}
+nav{max-width:1150px;margin:auto;padding:16px 6%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:1.35rem;font-weight:800;white-space:nowrap}
+nav a{color:#fff;text-decoration:none;margin-left:16px;font-weight:700;font-size:.95rem}
+.hero{padding:70px 7%;text-align:center;color:#fff;background:linear-gradient(#06183dcc,#06183dcc),url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1600&q=80') center/cover}
+.hero h1{font-size:clamp(2.5rem,7vw,4.7rem);margin-bottom:8px}
+.hero p{max-width:700px;margin:0 auto 25px;font-size:1.1rem}
+.buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 20px;border-radius:28px;text-decoration:none;font-weight:800;border:0;cursor:pointer}
+.primary{background:#20c997;color:#06251f}.secondary{background:#fff;color:var(--navy)}
+section{max-width:1150px;margin:auto;padding:60px 6%}
+.title{text-align:center;margin-bottom:30px}.title h2{font-size:2rem;margin-bottom:7px}.title p{color:var(--muted)}
+.card{background:#fff;border-radius:18px;padding:25px;box-shadow:0 8px 28px #11234412}
+.tracker{max-width:750px;margin:auto}
+.form-row{display:flex;gap:10px;margin-top:18px}
+input,select{width:100%;padding:14px;border:1px solid #d7ddea;border-radius:10px;font-size:1rem;outline:none}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #13b7d622}
+.status{display:none;margin-top:22px;padding:22px;border-radius:14px;background:#eefaf5;border:1px solid #b8ead7}
+.status.show{display:block}
+.status h3{margin-bottom:7px}
+.badge{display:inline-block;padding:7px 12px;border-radius:20px;font-weight:800;margin:5px 0 12px}
+.progress{height:12px;background:#e5e9f0;border-radius:10px;overflow:hidden;margin:10px 0 15px}
+.bar{height:100%;width:0%;background:linear-gradient(90deg,var(--blue),var(--green));transition:.5s}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.step{padding:13px;border-radius:12px;background:#f1f4f8;text-align:center;font-size:.9rem}
+.step.active{background:#d9f7eb;color:#086443;font-weight:800}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.product{overflow:hidden;padding:0}
+.product-img{height:170px;background:#eaf0f7;display:grid;place-items:center;font-size:4.2rem}
+.product-body{padding:20px}.product h3{margin-bottom:5px}.price{font-size:1.2rem;font-weight:800;color:var(--blue);margin:9px 0}
+.product-body p{color:var(--muted);font-size:.93rem}
+.product-body .btn{margin-top:12px;background:var(--navy);color:#fff}
+.admin{background:#071d49;color:#fff;max-width:none}
+.admin-inner{max-width:1150px;margin:auto;padding:60px 6%}
+.admin .title p{color:#cbd8ed}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.admin .card{color:var(--text)}
+.repair-list{margin-top:20px;display:grid;gap:10px}
+.repair-item{padding:15px;border:1px solid #e1e6ef;border-radius:12px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.small{font-size:.86rem;color:var(--muted)}
+.contact{background:#fff}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+footer{background:#04112c;color:#b8c2d6;text-align:center;padding:22px}
+.notice{margin-top:12px;padding:10px 13px;border-radius:10px;background:#fff7df;color:#725400;font-size:.9rem}
+@media(max-width:700px){
+ nav{flex-direction:column}nav a{margin:0 6px;font-size:.82rem}
+ .form-row,.admin-grid{display:grid;grid-template-columns:1fr}
+ .timeline{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+  <div class="logo">📱 AK Mobile Store</div>
+  <div>
+    <a href="#track">Repair Status</a>
+    <a href="#shop">Accessories</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+</header>
+
+<main>
+<section class="hero">
+  <h1>AK Mobile Store</h1>
+  <p>Mobile phones • Repair service • Bluetooth earphones • Chargers • Accessories</p>
+  <div class="buttons">
+    <a class="btn primary" href="#track">🔎 Check Repair Status</a>
+    <a class="btn secondary" href="#shop">🛍️ View Accessories</a>
+    <a class="btn secondary" href="tel:08134897929">📞 Call 081348 97929</a>
+  </div>
+</section>
+
+<section id="track">
+  <div class="title">
+    <h2>🔧 Check Your Repair Status</h2>
+    <p>Enter the Repair ID given to you when you submitted your phone.</p>
+  </div>
+  <div class="card tracker">
+    <div class="form-row">
+      <input id="trackId" placeholder="Example: AK1001" autocomplete="off">
+      <button class="btn primary" onclick="checkStatus()">Check Status</button>
+    </div>
+    <div id="statusBox" class="status">
+      <h3 id="statusPhone">Phone Repair</h3>
+      <span id="statusBadge" class="badge"></span>
+      <p id="statusMessage"></p>
+      <div class="progress"><div id="progressBar" class="bar"></div></div>
+      <div class="timeline">
+        <div id="s1" class="step">📥 Received</div>
+        <div id="s2" class="step">🔧 Repairing</div>
+        <div id="s3" class="step">✅ Repaired Successfully</div>
+      </div>
+    </div>
+    <div id="notFound" class="notice" style="display:none">
+      Repair ID not found. Please check the ID or call AK Mobile Store at 081348 97929.
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="title">
+    <h2>🛍️ Featured Accessories</h2>
+    <p>Customers can view your latest products here.</p>
+  </div>
+  <div id="products" class="products"></div>
+</section>
+
+<section class="admin">
+<div class="admin-inner">
+  <div class="title">
+    <h2>⚙️ Store Management</h2>
+    <p>Add products and update repair status from this device.</p>
+  </div>
+  <div class="admin-grid">
+    <div class="card">
+      <h3>Add an Accessory</h3>
+      <div style="margin-top:15px;display:grid;gap:10px">
+        <input id="pName" placeholder="Product name (e.g. Fast Mobile Charger)">
+        <input id="pPrice" placeholder="Price (e.g. ₹299)">
+        <input id="pEmoji" placeholder="Icon/emoji (e.g. 🔌)">
+        <input id="pDesc" placeholder="Short description">
+        <button class="btn primary" onclick="addProduct()">➕ Add Product</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Update Repair Status</h3>
+      <div style="margin-top:15px;display:grid;gap:10px">
+        <input id="rId" placeholder="Repair ID (e.g. AK1001)">
+        <input id="rPhone" placeholder="Customer/phone name">
+        <select id="rStatus">
+          <option value="received">📥 Received</option>
+          <option value="repairing">🔧 Repairing Progress</option>
+          <option value="repaired">✅ Repaired Successful</option>
+        </select>
+        <button class="btn primary" onclick="saveRepair()">💾 Save Repair Status</button>
+      </div>
+    </div>
+  </div>
+  <div class="repair-list" id="repairList"></div>
+  <div class="notice">Demo note: this version saves products and repair records in the browser. For customers to check the same status from their own phones, connect this website to an online database such as Firebase/Supabase.</div>
+</div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="title">
+    <h2>📍 Visit AK Mobile Store</h2>
+    <p>Kachugaon Bazaar, Assam 783350</p>
+  </div>
+  <div class="contact-grid">
+    <div class="card"><h3>📞 Call Us</h3><p><a href="tel:08134897929">081348 97929</a></p></div>
+    <div class="card"><h3>🔧 Repair Service</h3><p>Submit your phone and receive a Repair ID to track its status.</p></div>
+    <div class="card"><h3>🗺️ Find Us</h3><p><a target="_blank" href="https://www.google.com/maps/search/?api=1&query=AK+Mobile+Store,+Kachugaon+Bazaar,+Assam+783350">Open Google Maps</a></p></div>
+  </div>
+</section>
+</main>
+
+<footer>© 2026 AK Mobile Store • Kachugaon Bazaar, Assam 783350</footer>
+
+<script>
+const defaultProducts = [
+ {name:"Bluetooth Earphone",price:"₹499",emoji:"🎧",desc:"Lightweight Bluetooth earphone for everyday use."},
+ {name:"Mobile Charger",price:"₹299",emoji:"🔌",desc:"Convenient charger for compatible mobile phones."},
+ {name:"Fast Charging Cable",price:"₹149",emoji:"🔋",desc:"Durable charging cable for everyday charging."},
+ {name:"Phone Accessories",price:"Ask Store",emoji:"📱",desc:"Useful accessories available at AK Mobile Store."}
+];
+
+let products = JSON.parse(localStorage.getItem("ak_products") || "null") || defaultProducts;
+let repairs = JSON.parse(localStorage.getItem("ak_repairs") || "null") || {
+ "AK1001":{phone:"Demo Customer Phone",status:"repairing"},
+ "AK1002":{phone:"Demo Phone",status:"repaired"}
+};
+
+function renderProducts(){
+ const box=document.getElementById("products");
+ box.innerHTML=products.map((p,i)=>`
+  <div class="card product">
+    <div class="product-img">${escapeHtml(p.emoji || "📱")}</div>
+    <div class="product-body">
+      <h3>${escapeHtml(p.name)}</h3>
+      <div class="price">${escapeHtml(p.price)}</div>
+      <p>${escapeHtml(p.desc)}</p>
+      <a class="btn" href="tel:08134897929">Ask / Order</a>
+    </div>
+  </div>`).join("");
+}
+function checkStatus(){
+ const id=document.getElementById("trackId").value.trim().toUpperCase();
+ const data=repairs[id];
+ const box=document.getElementById("statusBox"), nf=document.getElementById("notFound");
+ if(!data){box.classList.remove("show");nf.style.display="block";return}
+ nf.style.display="none";box.classList.add("show");
+ document.getElementById("statusPhone").textContent=data.phone || "Phone Repair";
+ const badge=document.getElementById("statusBadge");
+ const msg=document.getElementById("statusMessage");
+ const bar=document.getElementById("progressBar");
+ document.querySelectorAll(".step").forEach(x=>x.classList.remove("active"));
+ if(data.status==="received"){
+   badge.textContent="📥 Received";badge.style.background="#e7eefb";badge.style.color="#164b91";
+   msg.textContent="Your phone has been received. Our technician will inspect it shortly.";
+   bar.style.width="20%";document.getElementById("s1").classList.add("active");
+ } else if(data.status==="repairing"){
+   badge.textContent="🔧 Repairing Progress";badge.style.background="#fff0c9";badge.style.color="#765300";
+   msg.textContent="Your phone is currently being repaired. We will update the status when the repair is complete.";
+   bar.style.width="65%";document.getElementById("s1").classList.add("active");document.getElementById("s2").classList.add("active");
+ } else {
+   badge.textContent="✅ Repaired Successful";badge.style.background="#d9f7eb";badge.style.color="#086443";
+   msg.textContent="Good news! Your phone repair is complete. Please contact the store about collection.";
+   bar.style.width="100%";document.getElementById("s1").classList.add("active");document.getElementById("s2").classList.add("active");document.getElementById("s3").classList.add("active");
+ }
+}
+function addProduct(){
+ const name=document.getElementById("pName").value.trim(),price=document.getElementById("pPrice").value.trim();
+ if(!name||!price){alert("Please enter at least product name and price.");return}
+ products.push({name,price,emoji:document.getElementById("pEmoji").value.trim()||"📱",desc:document.getElementById("pDesc").value.trim()||"Available at AK Mobile Store."});
+ localStorage.setItem("ak_products",JSON.stringify(products));renderProducts();
+ ["pName","pPrice","pEmoji","pDesc"].forEach(id=>document.getElementById(id).value="");
+ alert("Product added successfully.");
+}
+function saveRepair(){
+ const id=document.getElementById("rId").value.trim().toUpperCase(),phone=document.getElementById("rPhone").value.trim(),status=document.getElementById("rStatus").value;
+ if(!id||!phone){alert("Please enter Repair ID and customer/phone name.");return}
+ repairs[id]={phone,status};localStorage.setItem("ak_repairs",JSON.stringify(repairs));renderRepairList();
+ alert("Repair status saved. Customer can check using Repair ID: "+id);
+}
+function renderRepairList(){
+ const box=document.getElementById("repairList");
+ box.innerHTML=Object.entries(repairs).map(([id,r])=>`
+  <div class="repair-item">
+    <div><strong>${escapeHtml(id)}</strong> — ${escapeHtml(r.phone)}</div>
+    <span class="badge">${r.status==="repaired"?"✅ Repaired":r.status==="repairing"?"🔧 Repairing":"📥 Received"}</span>
+  </div>`).join("");
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]))}
+renderProducts();renderRepairList();
+</script>
+</body>
+</html>
